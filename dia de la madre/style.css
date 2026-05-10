@@ -1,0 +1,21 @@
+.fondo{
+    background-image: url(imagenes/intento\ no.5.jpg);
+}
+.titulo{
+    color: rgb(255, 18, 117);
+    font-size: 50px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+.parrafo{
+    color: rgb(168, 29, 207);
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+.parrafo2{
+    color:rgb(36, 224, 16);
+    font-size: 25px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: justify;
+}
