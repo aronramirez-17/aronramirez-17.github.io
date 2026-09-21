@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💛 Para Mi Ternura Mishi 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0f0529 0%, #1a0f47 40%, #2b1b6b 70%, #3d2a8c 100%);
+            overflow-x: hidden;
+            font-family: 'Georgia', serif;
+            color: #fff;
+            position: relative;
+        }
+
+        /* Estrellas - Galaxia */
+        .estrellas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .estrella {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: brillar 3s infinite ease-in-out;
+        }
+
+        @keyframes brillar {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+
+        .contenedor-principal {
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: #ffeb3b;
+            text-shadow: 0 0 20px #ffd700, 0 0 40px #ffeb3b, 0 0 60px #ffc107;
+            margin-bottom: 10px;
+            animation: resplandor 2s infinite alternate;
+        }
+
+        @keyframes resplandor {
+            from {
+                text-shadow: 0 0 20px #ffd700, 0 0 40px #ffeb3b;
+            }
+
+            to {
+                text-shadow: 0 0 30px #ffd700, 0 0 60px #ffeb3b, 0 0 80px #fff176;
+            }
+        }
+
+        .subtitulo {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: #fff59d;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .recordatorio-belleza {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: #ffd700;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: resaltar 2s infinite alternate;
+        }
+
+        @keyframes resaltar {
+            from {
+                opacity: 0.8;
+            }
+
+            to {
+                opacity: 1;
+                text-shadow: 0 0 15px #ffeb3b;
+            }
+        }
+
+        .ramos-contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .ramo {
+            font-size: clamp(2.5rem, 9vw, 5rem);
+            animation: flotar 4s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px #ffd700);
+        }
+
+        .ramo:nth-child(even) {
+            animation-delay: -2s;
+        }
+
+        @keyframes flotar {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .seccion {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(255, 235, 59, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .seccion-titulo {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: #ffeb3b;
+            margin-bottom: 25px;
+        }
+
+        .versiculo,
+        .frase,
+        .elogio {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: #fff9c4;
+            margin: 18px 0;
+            line-height: 1.8;
+        }
+
+        .versiculo {
+            font-style: italic;
+        }
+
+        .versiculo span,
+        .frase span,
+        .elogio span {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        .corazon {
+            color: #ffeb3b;
+            font-size: 2.5rem;
+            animation: latir 1s infinite alternate;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        @keyframes latir {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.3);
+            }
+        }
+
+        .mensaje-final {
+            margin-top: 50px;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .nota-audio {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #fff59d;
+            background: rgba(0, 0, 0, 0.3);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        /* Flores cayendo */
+        .flor-cae {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            z-index: 5;
+            animation: caer linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Estrellas de la galaxia -->
+    <div class="estrellas" id="estrellas"></div>
+    <!-- Flores que caen -->
+    <div id="flores-cayendo"></div>
+    <div class="contenedor-principal">
+        <h1 class="titulo">💛 Para Mi Ternura Mishi 💛</h1>
+        <p class="subtitulo">Con todo mi amor, eternamente tuyo ✨</p>
+        <p class="recordatorio-belleza">🌟 Eres la mujer más hermosa que mis ojos han visto 🌟</p>
+        <p class="recordatorio-belleza">🌻 Tu belleza brilla más que las estrellas 🌻</p>
+        <!-- Ramos de flores amarillas -->
+        <div class="ramos-contenedor">
+            <div class="ramo">🌻💐🌼💛</div>
+            <div class="ramo">💐🌟🌻✨</div>
+            <div class="ramo">🌼💛💐🌻</div>
+            <div class="ramo">✨🌻💛🌟</div>
+            <div class="ramo">🌻🌼💐💫</div>
+        </div>
+        <div class="ramos-contenedor">
+            <div class="ramo">💛🌻🌼💐✨</div>
+            <div class="ramo">🌟💐🌻💛🌼</div>
+            <div class="ramo">🌼✨🌻💫💐</div>
+            <div class="ramo">💐💛🌟🌻🌼</div>
+        </div>
+        <!-- Recordatorios de su belleza -->
+        <div class="seccion">
+            <h2 class="seccion-titulo">✨ Eres hermosa ✨</h2>
+            <p class="elogio">💛 <span>Tu sonrisa ilumina todo a tu alrededor</span>, más brillante que el sol.</p>
+            <p class="elogio">👑 Eres hermosa por fuera, pero <span>tu corazón te hace aún más bella</span>.</p>
+            <p class="elogio">🌻 No hay flor en el mundo que compare con tu belleza, Mi Ternura Mishi.</p>
+            <p class="elogio">💫 Cuando te miro, veo la obra más perfecta y hermosa de la creación.</p>
+            <p class="elogio">✨ Eres hermosa en cada detalle, en cada mirada, en cada gesto tuyo.</p>
+            <p class="elogio">🌷 Tu belleza no tiene comparación, <span>eres única y maravillosa</span>.</p>
+            <p class="elogio">💛 Eres la más hermosa, no lo olvides nunca, eres mi tesoro más valioso.</p>
+        </div>
+        <!-- Versículos de amor -->
+        <div class="seccion">
+            <h2 class="seccion-titulo">📖 Versículos para ti 💛</h2>
+
+            <p class="versiculo">💛 <span>"Ponme como sello sobre tu corazón, como sello sobre tu brazo; porque el amor
+                    es fuerte como la muerte."</span><br>— Cantares 8:6</p>
+
+            <p class="versiculo">🌻 <span>"He aquí que tú eres hermosa, amiga mía; he aquí que eres
+                    hermosa."</span><br>— Cantares 1:15</p>
+
+            <p class="versiculo">✨ <span>"Toda tú eres hermosa, amiga mía, y en ti no hay mancha."</span><br>— Cantares
+                4:7</p>
+
+            <p class="versiculo">💫 <span>"Muchas hijas acumularon riquezas, pero tú superas a todas."</span><br>—
+                Proverbios 31:29</p>
+
+            <p class="versiculo">🌟 <span>"El amor no tiene fin, y la bondad nunca se agota."</span><br>— Lamentaciones
+                3:22</p>
+
+            <p class="versiculo">🌷 <span>"Mi amada es hermosa como Jerusalén, imponente como ejércitos con
+                    banderas."</span><br>— Cantares 6:4</p>
+
+            <p class="versiculo">💛 <span>"Te alabo porque de manera asombrosa y maravillosa fui hecho; maravillosas son
+                    tus obras."</span><br>— Salmo 139:14</p>
+
+            <p class="versiculo">🌼 <span>"El amor es paciente, es bondadoso. El amor no envidia, no se jacta, no se
+                    envanece."</span><br>— 1 Corintios 13:4</p>
+
+            <p class="versiculo">💐 <span>"Como el lirio entre los espinos, así es mi amada entre las
+                    jóvenes."</span><br>— Cantares 2:2</p>
+
+            <p class="versiculo">✨ <span>"Has cautivado mi corazón, hermana, esposa mía; has cautivado mi corazón con
+                    uno de tus ojos."</span><br>— Cantares 4:9</p>
+        </div>
+        <!-- Frases de amor -->
+        <div class="seccion">
+            <h2 class="seccion-titulo">💛 Mi amor por ti 🌻</h2>
+            <p class="frase">💛 Eres la luz que ilumina mi mundo, así como estas flores brillan con el sol.</p>
+            <p class="frase">🌻 Las flores amarillas significan amor, alegría y gratitud… y tú eres todo eso y más.</p>
+            <p class="frase">✨ En cada estrella veo tu nombre, y en cada flor, tu sonrisa hermosa.</p>
+            <p class="frase">🌼 No importa dónde estemos, mi corazón siempre te busca, igual que las flores buscan la
+                luz.</p>
+            <p class="frase">💫 Te elijo a ti hoy, mañana y siempre, mi Ternura Mishi, mi flor más hermosa.</p>
+        </div>
+        <div class="corazon">💛🌻💛</div>
+        <p class="mensaje-final">Eres hermosa, eres amada, eres mi todo 💛✨<br>Te amo infinitamente, Mi Ternura Mishi
+            🌻🌟</p>
+        <!-- Audio de fondo -->
+        <audio id="musica" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+
+
+            <p class="nota-audio">🎵 Haz clic para escuchar la canción de las Flores Amarillas 💛</p>
+    </div>
+    <script>
+        // Crear estrellas de la galaxia
+        const contenedorEstrellas = document.getElementById('estrellas');
+        const cantidadEstrellas = 250;
+        for (let i = 0; i < cantidadEstrellas; i++) {
+            const estrella = document.createElement('div');
+            estrella.classList.add('estrella');
+
+            const tamaño = Math.random() * 3 + 1;
+            estrella.style.width = `${tamaño}px`;
+            estrella.style.height = `${tamaño}px`;
+            estrella.style.left = `${Math.random() * 100}%`;
+            estrella.style.top = `${Math.random() * 100}%`;
+            estrella.style.animationDelay = `${Math.random() * 3}s`;
+
+            contenedorEstrellas.appendChild(estrella);
+        }
+        // Flores cayendo
+        const contenedorFlores = document.getElementById('flores-cayendo');
+        const flores = ['🌻', '🌼', '💛', '✨', '💐', '🌟', '💫'];
+        function crearFlorCayendo() {
+            const flor = document.createElement('div');
+            flor.classList.add('flor-cae');
+            flor.textContent = flores[Math.floor(Math.random() * flores.length)];
+            flor.style.left = `${Math.random() * 100}%`;
+            flor.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            contenedorFlores.appendChild(flor);
+            setTimeout(() => flor.remove(), 12000);
+        }
+        setInterval(crearFlorCayendo, 700);
+        // Reproducir audio al hacer clic
+        document.body.addEventListener('click', () => {
+            const musica = document.getElementById('musica');
+            musica.volume = 0.4;
+            musica.play().catch(e => console.log('Haz clic para escuchar 💛'));
+        });
+    </script>
+</body>
+
+</html>
